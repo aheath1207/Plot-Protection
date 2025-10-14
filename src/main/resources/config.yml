@@ -1,0 +1,8 @@
+
+config:
+  prefix: "Plot Protection > " # Make sure to put a space after the prefix, otherwise messages will be sent with the prefix merged with it.
+
+messages:
+  cancel_claim_creation: "You have cancelled your claim creation."
+  claim_position_one: "Right click a block to set the first position."
+  claim_position_two: "Right click a block to set the second position."
