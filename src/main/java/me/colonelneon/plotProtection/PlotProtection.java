@@ -1,9 +1,11 @@
 package me.colonelneon.plotProtection;
 
-import me.colonelneon.plotProtection.Commands.Claim;
+import me.colonelneon.plotProtection.Listener.PlayerInteractionListener;
+import me.colonelneon.plotProtection.Listener.PlotListener;
 import me.colonelneon.plotProtection.Manager.Chat.ChatManager;
 import me.colonelneon.plotProtection.Manager.Command.CommandManager;
 import me.colonelneon.plotProtection.Manager.Database.DatabaseManager;
+import me.colonelneon.plotProtection.Manager.Display.BlockDisplayManager;
 import me.colonelneon.plotProtection.Manager.GUI.GUIListener;
 import me.colonelneon.plotProtection.Manager.GUI.GUIManager;
 import me.colonelneon.plotProtection.Manager.PlotManager;
@@ -17,6 +19,7 @@ public final class PlotProtection extends JavaPlugin {
     private CommandManager commandManager;
     private GUIManager guiManager;
     private ChatManager chatManager;
+    private BlockDisplayManager blockDisplayManager;
 
     @Override
     public void onEnable() {
@@ -26,6 +29,8 @@ public final class PlotProtection extends JavaPlugin {
         commandManager = new CommandManager(this);
         guiManager = new GUIManager(this);
         chatManager = new ChatManager(this);
+        blockDisplayManager = new BlockDisplayManager(this);
+
         try {
             databaseManager.connect();
             setupTables();
@@ -34,7 +39,9 @@ public final class PlotProtection extends JavaPlugin {
             e.printStackTrace();
             getLogger().severe("Failed to connect to database.");
         }
-        getServer().getPluginManager().registerEvents(new GUIListener(guiManager, this), this);
+        getServer().getPluginManager().registerEvents(new GUIListener(guiManager, blockDisplayManager, plotManager, this), this);
+        getServer().getPluginManager().registerEvents(new PlayerInteractionListener(blockDisplayManager, chatManager, databaseManager, this), this);
+        getServer().getPluginManager().registerEvents(new PlotListener(databaseManager, chatManager, blockDisplayManager, this), this);
         commandManager.initialise();
 
     }
@@ -52,7 +59,6 @@ public final class PlotProtection extends JavaPlugin {
     @Override
     public void onDisable() {
         databaseManager.disconnect();
-        plotManager.cleanup();
     }
 
     public DatabaseManager getDatabaseManager() {

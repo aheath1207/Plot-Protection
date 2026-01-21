@@ -7,8 +7,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
 public class ChatManager {
-    private Plugin plugin;
-    private TextComponent prefix;
+    private final Plugin plugin;
+    private final TextComponent prefix;
     private TextComponent message;
 
     public ChatManager(Plugin plugin) {
@@ -27,5 +27,20 @@ public class ChatManager {
     public void sendPosTwoMessage(Player recipient) {
         this.message = Component.text(plugin.getConfig().getString("messages.claim_position_two"), NamedTextColor.WHITE);
         recipient.sendMessage(prefix.append(message));
+    }
+    public void sendClaimConfirmMessage(Player recipient) {
+        this.message = Component.text(plugin.getConfig().getString("messages.claim_confirm"), NamedTextColor.WHITE);
+        recipient.sendMessage(prefix.append(message));
+    }
+    public void sendCannotBreakMessage(Player recipient) {
+        this.message = Component.text(plugin.getConfig().getString("messages.claim_no_break_permission"), NamedTextColor.GRAY);
+        recipient.sendMessage(prefix.append(message));
+    }
+    public void sendCannotInteractMessage(Player recipient) {
+        this.message = Component.text(plugin.getConfig().getString("message.claim_no_interact_block_permission"), NamedTextColor.GRAY);
+        recipient.sendMessage(prefix.append(message));
+    }
+    public void sendDefaultClaimedBlockMessage(Player recipient) {
+        this.message = Component.text(plugin.getConfig().getString("message.claim_default_no_permission"), NamedTextColor.GRAY);
     }
 }

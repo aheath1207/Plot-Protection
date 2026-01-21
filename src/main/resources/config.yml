@@ -3,6 +3,10 @@ config:
   prefix: "Plot Protection > " # Make sure to put a space after the prefix, otherwise messages will be sent with the prefix merged with it.
 
 messages:
-  cancel_claim_creation: "You have cancelled your claim creation."
+  cancel_claim_creation: "You have cancelled your plot creation."
   claim_position_one: "Right click a block to set the first position."
   claim_position_two: "Right click a block to set the second position."
+  claim_confirm: "Claim positions set. Execute /claim to confirm the plot."
+  claim_no_break_permission: "This block is claimed, you cannot break blocks here."
+  claim_no_interact_block_permission: "This block is claimed, you cannot interact here."
+  claim_default_no_permission: "This block is claimed, you don't have permission here."

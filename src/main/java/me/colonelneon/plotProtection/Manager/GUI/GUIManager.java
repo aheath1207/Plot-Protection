@@ -7,12 +7,14 @@ import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.inventory.*;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryHolder;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
 
 public class GUIManager implements InventoryHolder {
     private HashMap<Integer, ItemStack> claimGUIItems;
@@ -76,12 +78,18 @@ public class GUIManager implements InventoryHolder {
         // Default GUI Items
 
         // Claim GUI Buttons
-        ItemStack pos1Button = newButton(Material.COMPASS, "Set the first corner", NamedTextColor.AQUA, "Right click to set the position of the corner.", "Sneak + Right click to cancel.", "claimGUI", "pos1Button");
-        ItemStack pos2Button = newButton(Material.COMPASS, "Set the second corner", NamedTextColor.AQUA, "Right click to set the position of the corner.", "Sneak + Right click to cancel.", "claimGUI", "pos2Button");
+        ItemStack pos1Button = newButton(Material.COMPASS, "Set the first corner", NamedTextColor.RED, "Right click to set the position of the corner.", "Sneak + Right click to cancel.", "claimGUI", "pos1Button");
+        ItemStack pos2Button = newButton(Material.COMPASS, "Set the second corner", NamedTextColor.RED, "Right click to set the position of the corner.", "Sneak + Right click to cancel.", "claimGUI", "pos2Button");
+        ItemStack confirmButton = newButton(Material.REDSTONE_BLOCK, "Confirm plot creation", NamedTextColor.RED, "Click this to confirm claim creation.", "Both positions must be set to confirm creation.", "claimGUI", "confirmButton");
+
+//        ItemStack pos1ButtonConfirmed = newButton(Material.GREEN_STAINED_GLASS, "First corner confirmed", NamedTextColor.GREEN, "Right click to re-set the position of the corner.", "Sneak + Right click to cancel", "claimGUI", "pos1Button");
+//        ItemStack pos2ButtonConfirmed = newButton(Material.GREEN_STAINED_GLASS, "Second corner confirmed", NamedTextColor.GREEN, "Right click to re-set the position of the corner.", "Sneak + Right click to cancel", "claimGUI", "pos2Button");
+
 
         claimGUIItems.put(3, pos1Button);
         claimGUIItems.put(5, pos2Button);
         claimGUIItems.put(8, cancelButton);
+        claimGUIItems.put(0, confirmButton);
 
         // Declaim GUI Items
 
