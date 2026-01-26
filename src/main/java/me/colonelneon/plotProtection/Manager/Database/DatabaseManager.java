@@ -90,8 +90,8 @@ public class DatabaseManager {
         String sql = """
         SELECT * FROM plots
         WHERE world_name = ?
-        AND ? BETWEEN x_start AND x_end
-        AND ? BETWEEN z_start AND z_end
+          AND ? BETWEEN min(x_start, x_end) AND max(x_start, x_end)
+          AND ? BETWEEN min(z_start, z_end) AND max(z_start, z_end)
         LIMIT 1
     """;
 
@@ -116,6 +116,45 @@ public class DatabaseManager {
         }
         return null;
     }
+
+    public PlotData getOverlappingPlot(String world, int xMin, int xMax, int zMin, int zMax) throws SQLException {
+        connect();
+
+        String sql = """
+        SELECT * FROM plots
+        WHERE world_name = ?
+          AND ? <= x_end
+          AND ? >= x_start
+          AND ? <= z_end
+          AND ? >= z_start
+        LIMIT 1
+    """;
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, world);
+            stmt.setInt(2, xMin);
+            stmt.setInt(3, xMax);
+            stmt.setInt(4, zMin);
+            stmt.setInt(5, zMax);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return new PlotData(
+                            rs.getInt("plot_id"),
+                            rs.getString("world_name"),
+                            rs.getInt("x_start"),
+                            rs.getInt("z_start"),
+                            rs.getInt("x_end"),
+                            rs.getInt("z_end"),
+                            UUID.fromString(rs.getString("owner_uuid"))
+                    );
+                }
+            }
+        }
+
+        return null;
+    }
+
 
 
 

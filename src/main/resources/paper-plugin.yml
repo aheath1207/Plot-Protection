@@ -1,5 +1,5 @@
 name: PlotProtection
-version: '0.1.0'
+version: '0.1.1'
 main: me.colonelneon.plotProtection.PlotProtection
 api-version: '1.21'
 load: STARTUP

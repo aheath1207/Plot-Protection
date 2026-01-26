@@ -10,3 +10,4 @@ messages:
   claim_no_break_permission: "This block is claimed, you cannot break blocks here."
   claim_no_interact_block_permission: "This block is claimed, you cannot interact here."
   claim_default_no_permission: "This block is claimed, you don't have permission here."
+  claim_no_create_permission: "This area is already claimed, you cannot create a plot here."

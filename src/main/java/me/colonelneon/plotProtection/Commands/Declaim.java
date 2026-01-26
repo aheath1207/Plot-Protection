@@ -2,7 +2,6 @@ package me.colonelneon.plotProtection.Commands;
 
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
-import me.colonelneon.plotProtection.Manager.GUI.GUIManager;
 import me.colonelneon.plotProtection.PlotProtection;
 import org.bukkit.entity.Player;
 
@@ -23,7 +22,7 @@ public class Declaim implements BasicCommand {
             commandSender = (Player) source.getExecutor();
         }
 
-        commandSender.openInventory(new GUIManager(plugin).getDeclaimGUI());
+//        commandSender.openInventory(new GUIManager(plugin).getDeclaimGUI());
 
     }
 

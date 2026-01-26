@@ -40,16 +40,16 @@ public final class PlotProtection extends JavaPlugin {
             getLogger().severe("Failed to connect to database.");
         }
         getServer().getPluginManager().registerEvents(new GUIListener(guiManager, blockDisplayManager, plotManager, this), this);
-        getServer().getPluginManager().registerEvents(new PlayerInteractionListener(blockDisplayManager, chatManager, databaseManager, this), this);
+        getServer().getPluginManager().registerEvents(new PlayerInteractionListener(blockDisplayManager, chatManager, databaseManager, guiManager, this), this);
         getServer().getPluginManager().registerEvents(new PlotListener(databaseManager, chatManager, blockDisplayManager, this), this);
         commandManager.initialise();
+
 
     }
 
     private void setupTables() throws Exception {
         try (var conn = databaseManager.getConnection();
              var stmt = conn.createStatement()) {
-            // Read SQL from your resources (schema.sql)
             InputStream sqlStream = getResource("plot_data.sql");
             String sql = new String(sqlStream.readAllBytes());
             stmt.executeUpdate(sql);
@@ -67,6 +67,8 @@ public final class PlotProtection extends JavaPlugin {
     public ChatManager getChatManager() {
         return chatManager;
     }
+
+
     public void disablePlugin() {
         this.getServer().getPluginManager().disablePlugin(this);
     }

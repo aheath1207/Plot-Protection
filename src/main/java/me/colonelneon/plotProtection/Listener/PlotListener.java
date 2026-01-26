@@ -19,16 +19,16 @@ import org.bukkit.scheduler.BukkitRunnable;
 import java.sql.SQLException;
 
 public class PlotListener implements Listener {
-    private final DatabaseManager databaseManager;
-    private final ChatManager chatManager;
-    private final BlockDisplayManager blockDisplayManager;
-    private final PlotProtection plugin;
+    private static DatabaseManager databaseManager;
+    private static ChatManager chatManager;
+    private static BlockDisplayManager blockDisplayManager;
+    private static PlotProtection plugin;
 
     public PlotListener(DatabaseManager databaseManager, ChatManager chatManager, BlockDisplayManager blockDisplayManager, PlotProtection plotProtection) {
-        this.databaseManager = databaseManager;
-        this.chatManager = chatManager;
-        this.blockDisplayManager = blockDisplayManager;
-        this.plugin = plotProtection;
+        PlotListener.databaseManager = databaseManager;
+        PlotListener.chatManager = chatManager;
+        PlotListener.blockDisplayManager = blockDisplayManager;
+        plugin = plotProtection;
     }
 
     @EventHandler
@@ -51,7 +51,8 @@ public class PlotListener implements Listener {
         }
     }
 
-    public boolean isBlockProtected(Location location) {
+    public static boolean isBlockProtected(Location location) {
+
         try {
             PlotData plot = databaseManager.getPlotAtLocation(
                     location.getWorld().getName(),
@@ -65,17 +66,24 @@ public class PlotListener implements Listener {
         }
     }
 
-    private void handlePlayerNoPermission(PlayerAction playerAction, Player player, PlotData plotData) {
+    public static void handlePlayerNoPermission(PlayerAction playerAction, Player player, PlotData plotData) {
         World world = Bukkit.getWorld(plotData.getWorldName());
         Location pos1 = new Location(world, plotData.getXStart(), player.getY(), plotData.getZStart());
         Location pos2 = new Location(world, plotData.getXEnd(), player.getY(), plotData.getZEnd());
         blockDisplayManager.showRectangleBorder(player, pos1, pos2, Material.RED_STAINED_GLASS);
         startNoPermissionBorderHideTimer(player);
 
+//        sendNoPermissionMessage(playerAction, player);
+    }
+    public static void handlePlayerNoPermission(PlayerAction playerAction, Player player, PlotData plotData, boolean isOverlappingClaim) {
+        World world = Bukkit.getWorld(plotData.getWorldName());
+        Location pos1 = new Location(world, plotData.getXStart(), player.getY(), plotData.getZStart());
+        Location pos2 = new Location(world, plotData.getXEnd(), player.getY(), plotData.getZEnd());
+        blockDisplayManager.showRectangleBorder(player, pos1, pos2, Material.GRAY_STAINED_GLASS);
+        startNoPermissionBorderHideTimer(player, 10);
         sendNoPermissionMessage(playerAction, player);
     }
-
-    private void startNoPermissionBorderHideTimer(Player player) {
+    private static void startNoPermissionBorderHideTimer(Player player) {
         new BukkitRunnable() {
             @Override
             public void run() {
@@ -84,9 +92,29 @@ public class PlotListener implements Listener {
         }.runTaskLater(plugin, 300);
 
     }
+    private static void startNoPermissionBorderHideTimer(Player player, int duration) {
+        duration = duration * 20;
+        new BukkitRunnable() {
+            @Override
+            public void run() {
+                blockDisplayManager.clear(player);
+            }
+        }.runTaskLater(plugin, duration);
+
+    }
 
 
-    private void sendNoPermissionMessage(PlayerAction playerAction, Player player) {
+    public static PlotData getOverlappingPlot(String worldName, int xMin, int xMax, int zMin, int zMax) {
+        try {
+            return databaseManager.getOverlappingPlot(worldName, xMin, xMax, zMin, zMax);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+
+    private static void sendNoPermissionMessage(PlayerAction playerAction, Player player) {
         switch (playerAction) {
             case BLOCK_BREAK -> {
                 chatManager.sendCannotBreakMessage(player);
@@ -94,8 +122,13 @@ public class PlotListener implements Listener {
             case BLOCK_INTERACT -> {
                 chatManager.sendCannotInteractMessage(player);
             }
-            case null, default -> {
-                chatManager.sendDefaultClaimedBlockMessage(player);
+            case CREATE_CLAIM -> {
+                chatManager.sendClaimNoCreatePermissionMessage(player);
+            }
+
+
+            case null, default-> {
+                System.out.println("guh");
             }
         }
     }

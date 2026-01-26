@@ -8,11 +8,13 @@ import me.colonelneon.plotProtection.PlotProtection;
 import org.bukkit.entity.Player;
 
 public class Claim implements BasicCommand {
-    PlotProtection plugin;
+    private final PlotProtection plugin;
     Player commandSender;
+    private final GUIManager guiManager;
 
-    public Claim(PlotProtection plotProtection) {
+    public Claim(PlotProtection plotProtection, GUIManager guiManager) {
         this.plugin = plotProtection;
+        this.guiManager = guiManager;
     }
 
 
@@ -24,8 +26,8 @@ public class Claim implements BasicCommand {
         }else {
             commandSender = (Player) source.getExecutor();
         }
+        commandSender.openInventory(guiManager.createClaimGUI(commandSender));
 
-        commandSender.openInventory(new GUIManager(plugin).getClaimGUI());
 
 
     }
